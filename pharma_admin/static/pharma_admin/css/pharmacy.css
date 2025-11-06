@@ -1,0 +1,8 @@
+:root {
+  --pharmacy-green: #0aa06e;
+  --pharmacy-dark: #087655;
+}
+.pharmacy-nav { background: var(--pharmacy-green); }
+.stat-card { border-left: 6px solid var(--pharmacy-green); }
+.product-card img { object-fit: cover; height: 180px; }
+a { text-decoration: none; }\n

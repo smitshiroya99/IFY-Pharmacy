@@ -1,0 +1,14 @@
+{% extends 'pharma_admin/base.html' %}
+{% block content %}
+<h2>Update Order Status</h2>
+<div class="card">
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a class="btn btn-secondary" href="{% url 'pharma_admin:order_list' %}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}\n

@@ -1,0 +1,10 @@
+{% extends 'pharma_admin/base.html' %}
+{% block content %}
+<h2>Customer: {{ customer.username }}</h2>
+<div class="card mb-3">
+  <div class="card-body">
+    <p><strong>Email:</strong> {{ customer.email }}</p>
+    <p><strong>Joined:</strong> {{ customer.date_joined|date:"Y-m-d H:i" }}</p>
+  </div>
+</div>
+{% endblock %}\n

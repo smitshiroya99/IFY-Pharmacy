@@ -1,0 +1,34 @@
+{% extends 'pharma_admin/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="col-md-8 offset-md-2">
+    {% include 'partials/_messages.html' %}
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="mb-4">Confirm Logout</h2>
+
+        <p class="mb-1"><strong>User:</strong> {{ request.user.get_full_name|default:request.user.username }}</p>
+        <p class="mb-1"><strong>Username:</strong> {{ request.user.username }}</p>
+        {% if request.user.email %}
+          <p class="mb-1"><strong>Email:</strong> {{ request.user.email }}</p>
+        {% endif %}
+        {% if request.user.last_login %}
+          <p class="mb-4"><strong>Last login:</strong> {{ request.user.last_login|date:"M d, Y H:i" }}</p>
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Confirm Logout</button>
+          <a href="{% url 'pharma_admin:dashboard' %}" class="btn btn-secondary ms-2">Stay Logged In</a>
+        </form>
+      </div>
+    </div>
+
+    <div class="text-center mt-3">
+      <a href="{% url 'store:home' %}">← Back to Store</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
